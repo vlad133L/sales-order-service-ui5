@@ -1,0 +1,7 @@
+code;description;criticality;sortOrder
+NEW;New;2;1
+CONFIRMED;Confirmed;3;2
+IN_PROGRESS;In Progress;2;3
+READY;Ready;3;4
+COMPLETED;Completed;3;5
+CANCELLED;Cancelled;1;6

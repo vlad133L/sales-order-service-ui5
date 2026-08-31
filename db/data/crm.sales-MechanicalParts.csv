@@ -1,0 +1,5 @@
+ID;productID;name;description;price;quantityInStock
+11111111-aaaa-aaaa-aaaa-111111111111;PART001;Brake Disc;Front brake disc;85.50;120
+22222222-bbbb-bbbb-bbbb-222222222222;PART002;Gear Box;Six-speed gearbox;1250.00;15
+33333333-cccc-cccc-cccc-333333333333;PART003;Oil Filter;Premium oil filter;12.90;250
+44444444-dddd-dddd-dddd-444444444444;PART004;Clutch Kit;Complete clutch kit;340.00;30
