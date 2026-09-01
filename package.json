@@ -10,13 +10,50 @@
     "@types/node": "^24.0.0",
     "tsx": "^4",
     "typescript": "^6.0.0",
-    "@cap-js/cds-typer": ">=0.1"
+    "@cap-js/cds-typer": ">=0.1",
+    "cds-plugin-ui5": "^0.17.0"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-salesorders": "cds watch --open crm.salesorders.salesorders/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "imports": {
     "#cds-models/*": "./@cds-models/*/index.js"
-  }
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "sales-user": {
+              "password": "user123",
+              "roles": [
+                "User"
+              ]
+            },
+            "sales-manager": {
+              "password": "manager123",
+              "roles": [
+                "User",
+                "Manager"
+              ]
+            },
+            "sales-admin": {
+              "password": "admin123",
+              "roles": [
+                "User",
+                "Manager",
+                "Admin"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ]
 }
