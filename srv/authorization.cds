@@ -3,7 +3,7 @@ using {SalesOrderService} from './sales-order-service';
 annotate SalesOrderService.SalesOrders with @restrict: [
     {
         grant: 'READ',
-        to   : [
+        to: [
             'User',
             'Manager',
             'Admin'
@@ -14,7 +14,7 @@ annotate SalesOrderService.SalesOrders with @restrict: [
             'CREATE',
             'UPDATE'
         ],
-        to   : [
+        to: [
             'User',
             'Manager',
             'Admin'
@@ -22,7 +22,7 @@ annotate SalesOrderService.SalesOrders with @restrict: [
     },
     {
         grant: 'DELETE',
-        to   : [
+        to: [
             'Manager',
             'Admin'
         ]
@@ -32,7 +32,7 @@ annotate SalesOrderService.SalesOrders with @restrict: [
 annotate SalesOrderService.SalesOrderItems with @restrict: [
     {
         grant: 'READ',
-        to   : [
+        to: [
             'User',
             'Manager',
             'Admin'
@@ -41,10 +41,17 @@ annotate SalesOrderService.SalesOrderItems with @restrict: [
     {
         grant: [
             'CREATE',
-            'UPDATE',
-            'DELETE'
+            'UPDATE'
         ],
-        to   : [
+        to: [
+            'User',
+            'Manager',
+            'Admin'
+        ]
+    },
+    {
+        grant: 'DELETE',
+        to: [
             'Manager',
             'Admin'
         ]
@@ -54,7 +61,7 @@ annotate SalesOrderService.SalesOrderItems with @restrict: [
 annotate SalesOrderService.Customers with @restrict: [
     {
         grant: 'READ',
-        to   : [
+        to: [
             'User',
             'Manager',
             'Admin'
@@ -66,7 +73,7 @@ annotate SalesOrderService.Customers with @restrict: [
             'UPDATE',
             'DELETE'
         ],
-        to   : [
+        to: [
             'Manager',
             'Admin'
         ]
@@ -76,7 +83,7 @@ annotate SalesOrderService.Customers with @restrict: [
 annotate SalesOrderService.MechanicalParts with @restrict: [
     {
         grant: 'READ',
-        to   : [
+        to: [
             'User',
             'Manager',
             'Admin'
@@ -88,7 +95,7 @@ annotate SalesOrderService.MechanicalParts with @restrict: [
             'UPDATE',
             'DELETE'
         ],
-        to   : [
+        to: [
             'Manager',
             'Admin'
         ]
@@ -98,7 +105,7 @@ annotate SalesOrderService.MechanicalParts with @restrict: [
 annotate SalesOrderService.StatusCodes with @restrict: [
     {
         grant: 'READ',
-        to   : [
+        to: [
             'User',
             'Manager',
             'Admin'
@@ -110,14 +117,16 @@ annotate SalesOrderService.StatusCodes with @restrict: [
             'UPDATE',
             'DELETE'
         ],
-        to   : ['Admin']
+        to: [
+            'Admin'
+        ]
     }
 ];
 
 annotate SalesOrderService.Warehouses with @restrict: [
     {
         grant: 'READ',
-        to   : [
+        to: [
             'User',
             'Manager',
             'Admin'
@@ -129,7 +138,7 @@ annotate SalesOrderService.Warehouses with @restrict: [
             'UPDATE',
             'DELETE'
         ],
-        to   : [
+        to: [
             'Manager',
             'Admin'
         ]
@@ -139,7 +148,7 @@ annotate SalesOrderService.Warehouses with @restrict: [
 annotate SalesOrderService.WarehouseStock with @restrict: [
     {
         grant: 'READ',
-        to   : [
+        to: [
             'User',
             'Manager',
             'Admin'
@@ -151,7 +160,7 @@ annotate SalesOrderService.WarehouseStock with @restrict: [
             'UPDATE',
             'DELETE'
         ],
-        to   : [
+        to: [
             'Manager',
             'Admin'
         ]
