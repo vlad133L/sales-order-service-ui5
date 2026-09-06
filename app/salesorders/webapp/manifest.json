@@ -1,0 +1,131 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "crm.salesorders.salesorders",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.31.1",
+      "toolsId": "8e4e4ce7-d915-41f6-8578-595479c3a447"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sales-order/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "SalesOrder-manage": {
+          "semanticObject": "SalesOrder",
+          "action": "manage",
+          "title": "{{SalesOrder-manage.flpTitle}}",
+          "subTitle": "{{SalesOrder-manage.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "crm.salesorders.salesorders.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "crm.salesorders.salesorders.view",
+        "async": true,
+        "viewPath": "crm.salesorders.salesorders.view"
+      },
+      "routes": [
+        {
+          "name": "RouteSalesOrders",
+          "pattern": ":?query:",
+          "target": [
+            "TargetSalesOrders"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetSalesOrders": {
+          "id": "SalesOrders",
+          "name": "SalesOrders"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "crm.salesorders.salesorders.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
