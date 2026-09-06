@@ -112,12 +112,23 @@
           "target": [
             "TargetSalesOrders"
           ]
+        },
+        {
+          "name": "RouteSalesOrderDetails",
+          "pattern": "SalesOrders/{key}",
+          "target": [
+            "TargetSalesOrderDetails"
+          ]
         }
       ],
       "targets": {
         "TargetSalesOrders": {
           "id": "SalesOrders",
           "name": "SalesOrders"
+        },
+        "TargetSalesOrderDetails": {
+          "id": "SalesOrderDetails",
+          "name": "SalesOrderDetails"
         }
       }
     },

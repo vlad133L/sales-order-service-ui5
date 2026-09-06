@@ -8,7 +8,7 @@
     "strict": true,
     "skipLibCheck": true,
     "sourceMap": true,
-    "noEmit": true,
+    "allowJs": true,
     "paths": {
       "@sap/cds": [
         "./node_modules/@cap-js/cds-types"
@@ -17,9 +17,5 @@
         "./@cds-models/*"
       ]
     }
-  },
-  "exclude": [
-    "node_modules",
-    "@cds-models"
-  ]
+  }
 }

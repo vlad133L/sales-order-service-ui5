@@ -1,0 +1,354 @@
+<mvc:View
+    controllerName="crm.salesorders.salesorders.controller.SalesOrderDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="salesOrderDetailsPage"
+        title="{orderID}"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <headerContent>
+
+            <Button
+                id="editSalesOrderButton"
+                text="{i18n>edit}"
+                press=".onEdit"
+                tooltip="{i18n>editTooltip}"/>
+
+            <Button
+                id="confirmSalesOrderButton"
+                text="{i18n>confirm}"
+                type="Emphasized"
+                press=".onConfirm"
+                tooltip="{i18n>confirmTooltip}"/>
+
+            <Button
+                id="cancelSalesOrderButton"
+                text="{i18n>cancel}"
+                type="Reject"
+                press=".onCancel"
+                tooltip="{i18n>cancelTooltip}"/>
+
+        </headerContent>
+
+        <content>
+
+            <ObjectHeader
+                id="salesOrderHeader"
+                title="{orderID}"
+                number="{totalAmount}"
+                numberUnit="EUR"
+                intro="{customer/customerID}">
+
+                <statuses>
+                    <ObjectStatus
+                        id="salesOrderHeaderStatus"
+                        text="{status/code}"
+                        state="{
+                            path: 'status/code',
+                            formatter: '.formatStatusState'
+                        }"/>
+                </statuses>
+
+            </ObjectHeader>
+
+            <IconTabBar
+                id="detailsTabBar"
+                class="sapUiResponsiveContentPadding">
+
+                <items>
+
+                    <!-- GENERAL -->
+                    <IconTabFilter
+                        id="generalTab"
+                        key="general"
+                        text="{i18n>general}">
+
+                        <VBox
+                            id="generalContent"
+                            class="sapUiSmallMargin">
+
+                            <Title
+                                id="orderInformationTitle"
+                                text="{i18n>orderInformation}"
+                                level="H3"/>
+
+                            <HBox
+                                id="orderIdRow"
+                                class="sapUiSmallMarginTop">
+
+                                <Label
+                                    id="orderIdLabel"
+                                    text="{i18n>orderId}"
+                                    width="10rem"/>
+
+                                <Text
+                                    id="orderIdText"
+                                    text="{orderID}"/>
+
+                            </HBox>
+
+                            <HBox id="orderDateRow">
+
+                                <Label
+                                    id="orderDateLabel"
+                                    text="{i18n>orderDate}"
+                                    width="10rem"/>
+
+                                <Text
+                                    id="orderDateText"
+                                    text="{
+                                        path: 'orderDate',
+                                        type: 'sap.ui.model.type.DateTime',
+                                        formatOptions: {
+                                            style: 'medium'
+                                        }
+                                    }"/>
+
+                            </HBox>
+
+                            <HBox id="statusRow">
+
+                                <Label
+                                    id="statusLabel"
+                                    text="{i18n>status}"
+                                    width="10rem"/>
+
+                                <ObjectStatus
+                                    id="statusText"
+                                    text="{status/code}"
+                                    state="{
+                                        path: 'status/code',
+                                        formatter: '.formatStatusState'
+                                    }"/>
+
+                            </HBox>
+
+                            <HBox id="totalAmountRow">
+
+                                <Label
+                                    id="totalAmountLabel"
+                                    text="{i18n>totalAmount}"
+                                    width="10rem"/>
+
+                                <ObjectNumber
+                                    id="totalAmountText"
+                                    number="{totalAmount}"
+                                    unit="EUR"/>
+
+                            </HBox>
+
+                            <Title
+                                id="customerInformationTitle"
+                                text="{i18n>customerInformation}"
+                                level="H3"
+                                class="sapUiMediumMarginTop"/>
+
+                            <!-- CUSTOMER VALUE HELP -->
+                            <HBox
+                                id="customerIdRow"
+                                class="sapUiSmallMarginTop">
+
+                                <Label
+                                    id="customerIdLabel"
+                                    text="{i18n>customerId}"
+                                    width="10rem"/>
+
+                                <Input
+                                    id="customerInput"
+                                    value="{customer/customerID}"
+                                    editable="{= !${IsActiveEntity} }"
+                                    width="12rem"
+                                    showValueHelp="true"
+                                    valueHelpOnly="true"
+                                    valueHelpRequest=".onCustomerValueHelp"
+                                    tooltip="{i18n>customerValueHelpTooltip}"/>
+
+                            </HBox>
+
+                            <HBox id="firstNameRow">
+
+                                <Label
+                                    id="firstNameLabel"
+                                    text="{i18n>firstName}"
+                                    width="10rem"/>
+
+                                <Text
+                                    id="firstNameText"
+                                    text="{customer/firstName}"/>
+
+                            </HBox>
+
+                            <HBox id="lastNameRow">
+
+                                <Label
+                                    id="lastNameLabel"
+                                    text="{i18n>lastName}"
+                                    width="10rem"/>
+
+                                <Text
+                                    id="lastNameText"
+                                    text="{customer/lastName}"/>
+
+                            </HBox>
+
+                            <HBox id="emailRow">
+
+                                <Label
+                                    id="emailLabel"
+                                    text="{i18n>email}"
+                                    width="10rem"/>
+
+                                <Text
+                                    id="emailText"
+                                    text="{customer/email}"/>
+
+                            </HBox>
+
+                            <HBox id="phoneRow">
+
+                                <Label
+                                    id="phoneLabel"
+                                    text="{i18n>phone}"
+                                    width="10rem"/>
+
+                                <Text
+                                    id="phoneText"
+                                    text="{customer/phone}"/>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </IconTabFilter>
+
+                    <!-- ITEMS -->
+                    <IconTabFilter
+                        id="itemsTab"
+                        key="items"
+                        text="{i18n>items}">
+
+                        <VBox
+                            id="itemsContent"
+                            class="sapUiSmallMargin">
+
+                            <Toolbar id="itemsToolbar">
+
+                                <Title
+                                    id="itemsTitle"
+                                    text="{i18n>orderItems}"
+                                    level="H3"/>
+
+                                <ToolbarSpacer
+                                    id="itemsToolbarSpacer"/>
+
+                                <Button
+                                    id="addItemButton"
+                                    text="{i18n>addItem}"
+                                    press=".onAddItem"
+                                    tooltip="{i18n>addItemTooltip}"/>
+
+                            </Toolbar>
+
+                            <Table
+                                id="salesOrderItemsTable"
+                                items="{path: 'items'}">
+
+                                <columns>
+
+                                    <Column id="mechanicalPartColumn">
+                                        <Text
+                                            id="mechanicalPartColumnText"
+                                            text="{i18n>mechanicalPart}"/>
+                                    </Column>
+
+                                    <Column id="quantityColumn">
+                                        <Text
+                                            id="quantityColumnText"
+                                            text="{i18n>quantity}"/>
+                                    </Column>
+
+                                    <Column id="unitPriceColumn">
+                                        <Text
+                                            id="unitPriceColumnText"
+                                            text="{i18n>unitPrice}"/>
+                                    </Column>
+
+                                    <Column id="totalPriceColumn">
+                                        <Text
+                                            id="totalPriceColumnText"
+                                            text="{i18n>totalPrice}"/>
+                                    </Column>
+
+                                </columns>
+
+                                <items>
+
+                                    <ColumnListItem id="salesOrderItemRow">
+
+                                        <cells>
+
+                                            <Text
+                                                id="mechanicalPartCell"
+                                                text="{mechanicalPart/productID}"/>
+
+                                            <Text
+                                                id="quantityCell"
+                                                text="{quantity}"/>
+
+                                            <ObjectNumber
+                                                id="unitPriceCell"
+                                                number="{unitPrice}"
+                                                unit="EUR"/>
+
+                                            <ObjectNumber
+                                                id="totalPriceCell"
+                                                number="{totalPrice}"
+                                                unit="EUR"/>
+
+                                        </cells>
+
+                                    </ColumnListItem>
+
+                                </items>
+
+                            </Table>
+
+                        </VBox>
+
+                    </IconTabFilter>
+
+                    <!-- WAREHOUSE -->
+                    <IconTabFilter
+                        id="warehouseTab"
+                        key="warehouse"
+                        text="{i18n>warehouse}">
+
+                        <VBox
+                            id="warehouseContent"
+                            class="sapUiSmallMargin">
+
+                            <Title
+                                id="warehouseTitle"
+                                text="{i18n>warehouseStock}"
+                                level="H3"/>
+
+                            <Text
+                                id="warehousePlaceholder"
+                                text="{i18n>warehouseComingSoon}"/>
+
+                        </VBox>
+
+                    </IconTabFilter>
+
+                </items>
+
+            </IconTabBar>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

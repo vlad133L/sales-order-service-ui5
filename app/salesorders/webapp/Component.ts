@@ -1,26 +1,22 @@
-import BaseComponent from "sap/ui/core/UIComponent";
+import UIComponent from "sap/ui/core/UIComponent";
 import { createDeviceModel } from "./model/models";
 
 /**
  * @namespace crm.salesorders.salesorders
  */
-export default class Component extends BaseComponent {
+export default class Component extends UIComponent {
 
-	public static metadata = {
-		manifest: "json",
+    public static metadata = {
+        manifest: "json",
         interfaces: [
             "sap.ui.core.IAsyncContentCreation"
         ]
-	};
+    };
 
-	public init() : void {
-		// call the base component's init function
-		super.init();
+    public init(): void {
+        super.init();
 
-        // set the device model
         this.setModel(createDeviceModel(), "device");
-
-        // enable routing
         this.getRouter().initialize();
-	}
+    }
 }
