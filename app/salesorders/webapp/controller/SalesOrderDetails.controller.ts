@@ -1,6 +1,5 @@
 import Controller from "sap/ui/core/mvc/Controller";
 import Event from "sap/ui/base/Event";
-import History from "sap/ui/core/routing/History";
 import UIComponent from "sap/ui/core/UIComponent";
 import MessageToast from "sap/m/MessageToast";
 import Dialog from "sap/m/Dialog";
@@ -501,7 +500,6 @@ export default class SalesOrderDetails extends Controller {
     }
 
     public onCustomerValueHelpCancel(): void {
-        // SelectDialog closes itself.
     }
 
     public async onAddItem(): Promise<void> {
@@ -758,7 +756,6 @@ export default class SalesOrderDetails extends Controller {
     }
 
     public onMechanicalPartValueHelpCancel(): void {
-        // SelectDialog closes itself.
     }
 
     public onSaveItem(): void {
