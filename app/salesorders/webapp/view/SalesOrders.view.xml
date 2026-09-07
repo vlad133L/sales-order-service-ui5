@@ -216,15 +216,7 @@
                                     id="customerCell"
                                     text="{customer/customerID}"/>
 
-                                <Text
-                                    id="orderDateCell"
-                                    text="{
-                                        path: 'orderDate',
-                                        type: 'sap.ui.model.type.DateTime',
-                                        formatOptions: {
-                                            style: 'medium'
-                                        }
-                                    }"/>
+                                <Text id="orderDateCell" text="{ path: 'orderDate', formatter: '.formatOrderDate' }"/>
 
                                 <ObjectStatus
                                     id="statusCell"

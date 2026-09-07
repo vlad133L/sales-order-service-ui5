@@ -14,13 +14,38 @@ import ODataListBinding from "sap/ui/model/odata/v4/ODataListBinding";
 export default class SalesOrders extends Controller {
 
     public onInit(): void {
-        // Nothing to initialize.
+        const router = UIComponent.getRouterFor(this);
+
+        router
+            .getRoute("RouteSalesOrders")
+            ?.attachPatternMatched(
+                this.onSalesOrdersRouteMatched,
+                this
+            );
+    }
+
+    private onSalesOrdersRouteMatched(): void {
+        const table =
+            this.byId("salesOrdersTable") as Table;
+
+        const binding =
+            table.getBinding("items") as
+            ODataListBinding | undefined;
+
+        if (!binding) {
+            return;
+        }
+
+        binding.refresh();
     }
 
     public onGo(): void {
-        const table = this.byId("salesOrdersTable") as Table;
+        const table =
+            this.byId("salesOrdersTable") as Table;
+
         const binding =
-            table.getBinding("items") as ODataListBinding | undefined;
+            table.getBinding("items") as
+            ODataListBinding | undefined;
 
         if (!binding) {
             return;
@@ -151,10 +176,18 @@ export default class SalesOrders extends Controller {
             table.getBinding("items") as
             ODataListBinding | undefined;
 
-        binding?.filter([]);
+        if (!binding) {
+            return;
+        }
 
-        MessageToast.show("Filters cleared");
+        binding.filter([]);
+        binding.refresh();
+
+        MessageToast.show(
+            "Filters cleared"
+        );
     }
+
     public onCreate(): void {
         const table =
             this.byId("salesOrdersTable") as Table;
@@ -179,7 +212,8 @@ export default class SalesOrders extends Controller {
             return;
         }
 
-        const creationPromise = context.created();
+        const creationPromise =
+            context.created();
 
         if (!creationPromise) {
             MessageToast.show(
@@ -192,22 +226,25 @@ export default class SalesOrders extends Controller {
             .then(() => {
                 const path = context.getPath();
 
-                if (!path || path.includes("$uid=")) {
+                if (
+                    !path ||
+                    path.includes("$uid=")
+                ) {
                     MessageToast.show(
                         "Draft path is not available"
                     );
                     return;
                 }
 
-                const router =
-                    UIComponent.getRouterFor(this);
-
-                router.navTo(
-                    "RouteSalesOrderDetails",
-                    {
-                        key: encodeURIComponent(path)
-                    }
-                );
+                UIComponent
+                    .getRouterFor(this)
+                    .navTo(
+                        "RouteSalesOrderDetails",
+                        {
+                            key:
+                                encodeURIComponent(path)
+                        }
+                    );
             })
             .catch(() => {
                 MessageToast.show(
@@ -232,39 +269,66 @@ export default class SalesOrders extends Controller {
         const path =
             context.getPath();
 
-        const router =
-            UIComponent.getRouterFor(this);
+        UIComponent
+            .getRouterFor(this)
+            .navTo(
+                "RouteSalesOrderDetails",
+                {
+                    key:
+                        encodeURIComponent(path)
+                }
+            );
+    }
 
-        router.navTo(
-            "RouteSalesOrderDetails",
-            {
-                key: encodeURIComponent(path)
-            }
+    public formatOrderDate(
+        value: unknown
+    ): string {
+        console.log("ORDER DATE VALUE:", value);
+
+        if (!value) {
+            return "—";
+        }
+
+        const date = new Date(
+            typeof value === "string"
+                ? value
+                : String(value)
         );
+
+        if (Number.isNaN(date.getTime())) {
+            return "—";
+        }
+
+        return date.toLocaleString("de-DE", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
     }
 
     public formatStatusState(
         status: string
-    ): "None" | "Warning" | "Information" | "Success" | "Error" {
+    ): "None" |
+        "Warning" |
+        "Information" |
+        "Success" |
+        "Error" {
+
         switch (status) {
             case "NEW":
                 return "Warning";
-
             case "CONFIRMED":
                 return "Information";
-
             case "IN_PROGRESS":
                 return "Warning";
-
             case "READY":
                 return "Success";
-
             case "COMPLETED":
                 return "Success";
-
             case "CANCELLED":
                 return "Error";
-
             default:
                 return "None";
         }

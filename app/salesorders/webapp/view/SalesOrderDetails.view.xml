@@ -15,6 +15,7 @@
                 id="editSalesOrderButton"
                 text="{i18n>edit}"
                 press=".onEdit"
+                visible="{= ${IsActiveEntity} === true &amp;&amp; ${status/code} !== 'CANCELLED' &amp;&amp; ${status/code} !== 'COMPLETED' }"
                 tooltip="{i18n>editTooltip}"/>
 
             <Button
@@ -22,6 +23,7 @@
                 text="{i18n>confirm}"
                 type="Emphasized"
                 press=".onConfirm"
+                visible="{= ${status/code} === 'NEW' }"
                 tooltip="{i18n>confirmTooltip}"/>
 
             <Button
@@ -29,6 +31,7 @@
                 text="{i18n>cancel}"
                 type="Reject"
                 press=".onCancel"
+                visible="{= ${IsActiveEntity} === false || ${status/code} === 'NEW' || ${status/code} === 'CONFIRMED' || ${status/code} === 'IN_PROGRESS' }"
                 tooltip="{i18n>cancelTooltip}"/>
 
         </headerContent>
@@ -105,7 +108,22 @@
                                         formatOptions: {
                                             style: 'medium'
                                         }
-                                    }"/>
+                                    }"
+                                    visible="{= ${IsActiveEntity} === true }"/>
+
+                                <DatePicker
+                                    id="orderDateEdit"
+                                    value="{
+                                        path: 'orderDate',
+                                        type: 'sap.ui.model.type.DateTime',
+                                        formatOptions: {
+                                            style: 'medium'
+                                        }
+                                    }"
+                                    displayFormat="dd.MM.yyyy"
+                                    valueFormat="yyyy-MM-dd'T'HH:mm:ss'Z'"
+                                    visible="{= ${IsActiveEntity} === false }"
+                                    width="12rem"/>
 
                             </HBox>
 
@@ -248,6 +266,7 @@
                                     id="addItemButton"
                                     text="{i18n>addItem}"
                                     press=".onAddItem"
+                                    visible="{= ${status/code} !== 'CANCELLED' &amp;&amp; ${status/code} !== 'COMPLETED' }"
                                     tooltip="{i18n>addItemTooltip}"/>
 
                             </Toolbar>
@@ -330,14 +349,124 @@
                             id="warehouseContent"
                             class="sapUiSmallMargin">
 
-                            <Title
-                                id="warehouseTitle"
-                                text="{i18n>warehouseStock}"
-                                level="H3"/>
+                            <Toolbar id="warehouseToolbar">
 
-                            <Text
-                                id="warehousePlaceholder"
-                                text="{i18n>warehouseComingSoon}"/>
+                                <Title
+                                    id="warehouseTitle"
+                                    text="{i18n>warehouseStock}"
+                                    level="H3"/>
+
+                                <ToolbarSpacer
+                                    id="warehouseToolbarSpacer"/>
+
+                            </Toolbar>
+
+                            <Table
+                                id="warehouseStockTable"
+                                growing="true"
+                                growingThreshold="20"
+                                items="{
+                                    path: '/WarehouseStock',
+                                    parameters: {
+                                        $select: 'ID,quantity,reserved',
+                                        $expand: 'warehouse($select=warehouseID,name,location),mechanicalPart($select=productID,name)'
+                                    }
+                                }">
+
+                                <columns>
+
+                                    <Column id="warehousePartColumn">
+                                        <Text
+                                            id="warehousePartColumnText"
+                                            text="{i18n>mechanicalPart}"/>
+                                    </Column>
+
+                                    <Column id="warehousePartNameColumn">
+                                        <Text
+                                            id="warehousePartNameColumnText"
+                                            text="{i18n>partName}"/>
+                                    </Column>
+
+                                    <Column id="warehouseNameColumn">
+                                        <Text
+                                            id="warehouseNameColumnText"
+                                            text="{i18n>warehouseName}"/>
+                                    </Column>
+
+                                    <Column id="warehouseLocationColumn">
+                                        <Text
+                                            id="warehouseLocationColumnText"
+                                            text="{i18n>location}"/>
+                                    </Column>
+
+                                    <Column
+                                        id="warehouseStockColumn"
+                                        hAlign="End">
+                                        <Text
+                                            id="warehouseStockColumnText"
+                                            text="{i18n>stock}"/>
+                                    </Column>
+
+                                    <Column
+                                        id="warehouseReservedColumn"
+                                        hAlign="End">
+                                        <Text
+                                            id="warehouseReservedColumnText"
+                                            text="{i18n>reserved}"/>
+                                    </Column>
+
+                                    <Column
+                                        id="warehouseAvailableColumn"
+                                        hAlign="End">
+                                        <Text
+                                            id="warehouseAvailableColumnText"
+                                            text="{i18n>available}"/>
+                                    </Column>
+
+                                </columns>
+
+                                <items>
+
+                                    <ColumnListItem
+                                        id="warehouseStockRow">
+
+                                        <cells>
+
+                                            <Text
+                                                id="warehousePartCell"
+                                                text="{mechanicalPart/productID}"/>
+
+                                            <Text
+                                                id="warehousePartNameCell"
+                                                text="{mechanicalPart/name}"/>
+
+                                            <Text
+                                                id="warehouseNameCell"
+                                                text="{warehouse/name}"/>
+
+                                            <Text
+                                                id="warehouseLocationCell"
+                                                text="{warehouse/location}"/>
+
+                                            <ObjectNumber
+                                                id="warehouseStockCell"
+                                                number="{quantity}"/>
+
+                                            <ObjectNumber
+                                                id="warehouseReservedCell"
+                                                number="{reserved}"/>
+
+                                            <ObjectNumber
+                                                id="warehouseAvailableCell"
+                                                number="{= ${quantity} - ${reserved} }"/>
+
+                                        </cells>
+
+                                    </ColumnListItem>
+
+                                </items>
+
+                            </Table>
 
                         </VBox>
 
