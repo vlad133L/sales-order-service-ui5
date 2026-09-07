@@ -1,0 +1,26 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="customerValueHelpDialog"
+        title="{i18n>selectCustomer}"
+        search=".onCustomerSearch"
+        confirm=".onCustomerSelected"
+        cancel=".onCustomerValueHelpCancel"
+        items="{
+            path: '/Customers',
+            parameters: {
+                $select: 'ID,customerID,firstName,lastName,email,phone'
+            }
+        }">
+
+        <StandardListItem
+            id="customerValueHelpItem"
+            title="{customerID}"
+            description="{firstName} {lastName}"
+            info="{email}"
+            type="Active"/>
+    </SelectDialog>
+
+</core:FragmentDefinition>

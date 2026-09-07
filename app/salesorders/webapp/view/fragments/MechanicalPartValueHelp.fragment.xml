@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="mechanicalPartValueHelpDialog"
+        title="{i18n>selectMechanicalPart}"
+        search=".onMechanicalPartSearch"
+        confirm=".onMechanicalPartSelected"
+        cancel=".onMechanicalPartValueHelpCancel"
+        items="{
+            path: '/MechanicalParts',
+            parameters: {
+                $select: 'ID,productID,name,description,price,quantityInStock'
+            }
+        }">
+
+        <StandardListItem
+            id="mechanicalPartValueHelpItem"
+            title="{productID}"
+            description="{name}"
+            info="{quantityInStock} pcs"
+            type="Active"/>
+
+    </SelectDialog>
+
+</core:FragmentDefinition>

@@ -1,0 +1,64 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="addItemDialog"
+        title="{i18n>addItem}"
+        contentWidth="30rem"
+        draggable="true"
+        resizable="true">
+
+        <content>
+            <VBox
+                id="addItemForm"
+                class="sapUiMediumMargin">
+
+                <Label
+                    id="mechanicalPartLabel"
+                    text="{i18n>mechanicalPart}"
+                    labelFor="mechanicalPartInput"/>
+
+                <Input
+                    id="mechanicalPartInput"
+                    width="100%"
+                    showValueHelp="true"
+                    valueHelpOnly="true"
+                    valueHelpRequest=".onMechanicalPartValueHelp"
+                    placeholder="{i18n>selectMechanicalPart}"
+                    tooltip="{i18n>mechanicalPartValueHelpTooltip}"/>
+
+                <Label
+                    id="quantityLabel"
+                    text="{i18n>quantity}"
+                    labelFor="quantityInput"
+                    class="sapUiSmallMarginTop"/>
+
+                <Input
+                    id="quantityInput"
+                    width="100%"
+                    type="Number"
+                    value="1"
+                    placeholder="{i18n>quantityPlaceholder}"/>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="saveItemButton"
+                text="{i18n>add}"
+                type="Emphasized"
+                press=".onSaveItem"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="cancelItemButton"
+                text="{i18n>cancel}"
+                press=".onCancelAddItem"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>
