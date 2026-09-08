@@ -1,0 +1,240 @@
+<mvc:View
+    controllerName="crm.salesorders.salesorders.controller.SalesOrders"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="salesOrdersPage"
+        title="{i18n>salesOrdersTitle}">
+
+        <content>
+            <VBox
+                id="salesOrdersContainer"
+                class="sapUiSmallMargin">
+
+                <Toolbar
+                    id="salesOrdersToolbar">
+
+                    <Title
+                        id="salesOrdersTitle"
+                        text="{i18n>salesOrdersTitle}"
+                        level="H2"/>
+
+                    <ToolbarSpacer
+                        id="salesOrdersToolbarSpacer"/>
+
+                    <Button
+                        id="createSalesOrderButton"
+                        text="{i18n>create}"
+                        type="Emphasized"
+                        press=".onCreate"
+                        tooltip="{i18n>createTooltip}"/>
+
+                    <Button
+                        id="goButton"
+                        text="{i18n>go}"
+                        press=".onGo"
+                        tooltip="{i18n>goTooltip}"/>
+
+                    <Button
+                        id="clearButton"
+                        text="{i18n>clear}"
+                        press=".onClear"
+                        tooltip="{i18n>clearTooltip}"/>
+                </Toolbar>
+
+                <HBox
+                    id="salesOrdersFilters"
+                    wrap="Wrap"
+                    renderType="Bare"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+
+                    <VBox
+                        id="orderIdFilterBox"
+                        class="sapUiSmallMarginEnd">
+                        <Label
+                            id="orderIdFilterLabel"
+                            text="{i18n>orderId}"/>
+                        <Input
+                            id="orderIdFilter"
+                            width="12rem"
+                            placeholder="{i18n>orderIdPlaceholder}"/>
+                    </VBox>
+
+                    <VBox
+                        id="customerFilterBox"
+                        class="sapUiSmallMarginEnd">
+                        <Label
+                            id="customerFilterLabel"
+                            text="{i18n>customer}"/>
+                        <Input
+                            id="customerFilter"
+                            width="12rem"
+                            placeholder="{i18n>customerPlaceholder}"/>
+                    </VBox>
+
+                    <VBox
+                        id="statusFilterBox"
+                        class="sapUiSmallMarginEnd">
+                        <Label
+                            id="statusFilterLabel"
+                            text="{i18n>status}"/>
+                        <Select
+                            id="statusFilter"
+                            width="12rem"
+                            selectedKey="">
+                            <items>
+                                <core:Item
+                                    id="allStatusesItem"
+                                    key=""
+                                    text="{i18n>allStatuses}"/>
+                                <core:Item
+                                    id="newStatusItem"
+                                    key="NEW"
+                                    text="NEW"/>
+                                <core:Item
+                                    id="confirmedStatusItem"
+                                    key="CONFIRMED"
+                                    text="CONFIRMED"/>
+                                <core:Item
+                                    id="inProgressStatusItem"
+                                    key="IN_PROGRESS"
+                                    text="IN_PROGRESS"/>
+                                <core:Item
+                                    id="readyStatusItem"
+                                    key="READY"
+                                    text="READY"/>
+                                <core:Item
+                                    id="completedStatusItem"
+                                    key="COMPLETED"
+                                    text="COMPLETED"/>
+                                <core:Item
+                                    id="cancelledStatusItem"
+                                    key="CANCELLED"
+                                    text="CANCELLED"/>
+                            </items>
+                        </Select>
+                    </VBox>
+
+                    <VBox
+                        id="orderDateFromFilterBox"
+                        class="sapUiSmallMarginEnd">
+                        <Label
+                            id="orderDateFromFilterLabel"
+                            text="{i18n>orderDateFrom}"/>
+                        <DatePicker
+                            id="orderDateFromFilter"
+                            width="12rem"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd.MM.yyyy"/>
+                    </VBox>
+
+                    <VBox
+                        id="orderDateToFilterBox"
+                        class="sapUiSmallMarginEnd">
+                        <Label
+                            id="orderDateToFilterLabel"
+                            text="{i18n>orderDateTo}"/>
+                        <DatePicker
+                            id="orderDateToFilter"
+                            width="12rem"
+                            valueFormat="yyyy-MM-dd"
+                            displayFormat="dd.MM.yyyy"/>
+                    </VBox>
+                </HBox>
+
+                <Table
+                    id="salesOrdersTable"
+                    growing="true"
+                    growingThreshold="20"
+                    mode="SingleSelectMaster"
+                    items="{
+                        path: '/SalesOrders'
+                    }"
+                    itemPress=".onItemPress">
+
+                    <headerToolbar>
+                        <Toolbar
+                            id="salesOrdersTableToolbar">
+
+                            <Title
+                                id="salesOrdersTableTitle"
+                                text="{i18n>salesOrders}"
+                                level="H3"/>
+
+                            <ToolbarSpacer
+                                id="salesOrdersTableToolbarSpacer"/>
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column id="orderIdColumn">
+                            <Text
+                                id="orderIdColumnText"
+                                text="{i18n>orderId}"/>
+                        </Column>
+
+                        <Column id="customerColumn">
+                            <Text
+                                id="customerColumnText"
+                                text="{i18n>customer}"/>
+                        </Column>
+
+                        <Column id="orderDateColumn">
+                            <Text
+                                id="orderDateColumnText"
+                                text="{i18n>orderDate}"/>
+                        </Column>
+
+                        <Column id="statusColumn">
+                            <Text
+                                id="statusColumnText"
+                                text="{i18n>status}"/>
+                        </Column>
+
+                        <Column
+                            id="totalAmountColumn"
+                            hAlign="End">
+                            <Text
+                                id="totalAmountColumnText"
+                                text="{i18n>totalAmount}"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            id="salesOrderListItem"
+                            type="Navigation">
+
+                            <cells>
+                                <Text
+                                    id="orderIdCell"
+                                    text="{orderID}"/>
+
+                                <Text
+                                    id="customerCell"
+                                    text="{customer/customerID}"/>
+
+                                <Text id="orderDateCell" text="{ path: 'orderDate', formatter: '.formatOrderDate' }"/>
+
+                                <ObjectStatus
+                                    id="statusCell"
+                                    text="{status/code}"
+                                    state="{
+                                        path: 'status/code',
+                                        formatter: '.formatStatusState'
+                                    }"/>
+
+                                <ObjectNumber
+                                    id="totalAmountCell"
+                                    number="{totalAmount}"
+                                    unit="EUR"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
